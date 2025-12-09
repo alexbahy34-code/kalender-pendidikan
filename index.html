@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalender Pendidikan Lengkap 2025/2026 - SMK N 1 Malteng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --border-color: #cbd5e1;
+            
+            /* --- VARIASI GRADASI WARNA (Modern UI) --- */
+            --g-header: linear-gradient(135deg, #4f46e5 0%, #818cf8 100%); /* Header Biru Indigo */
+            
+            /* Kategori Kegiatan */
+            --g-m: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);       /* Minggu (Merah) */
+            --g-libur: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);   /* Libur Nasional (Merah Tua) */
+            --g-mpls: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);    /* MPLS (Cyan) */
+            --g-psg: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);     /* PKL (Biru) */
+            --g-anbk: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);    /* ANBK (Hijau) */
+            --g-rs: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);      /* Rapat (Ungu) */
+            --g-mid: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);     /* Mid Semester (Orange) */
+            --g-final: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);   /* Ujian Akhir (Teal) */
+            --g-raport: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);  /* Bagi Raport (Indigo) */
+            --g-jeda: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);    /* Libur Semester (Kuning) */
+            --g-ramadhan: linear-gradient(135deg, #10b981 0%, #059669 100%);/* Libur Awal Puasa (Emerald) */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 25px;
+            overflow: hidden;
+        }
+
+        /* --- HEADER DENGAN LOGO --- */
+        .header { 
+            display: flex; /* Menggunakan Flexbox untuk tata letak */
+            align-items: center; /* Menyejajarkan secara vertikal */
+            gap: 20px; /* Jarak antara logo dan teks */
+            margin-bottom: 25px; 
+            border-bottom: 2px solid #e2e8f0; 
+            padding-bottom: 15px; 
+        }
+
+        .header-logo img {
+            height: 80px; /* Mengatur tinggi logo agar proporsional */
+            width: auto;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header-text h1 { margin: 0; font-size: 1.8rem; color: #334155; }
+        .header-text p { margin: 5px 0; color: #64748b; font-size: 0.9rem; }
+
+        /* Responsif untuk HP: Logo di atas, teks di bawah, rata tengah */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-text { text-align: center; }
+            .header-logo img { height: 70px; }
+        }
+
+        /* TABLE WRAPPER */
+        .table-responsive {
+            overflow-x: auto;
+            position: relative;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        th, td {
+            padding: 8px 4px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            min-width: 20px;
+        }
+
+        /* STICKY COLUMNS */
+        thead tr:first-child th { background: var(--g-header); color: white; border: none; }
+        thead tr:nth-child(2) th { background: #f8fafc; color: #475569; font-weight: 600; }
+
+        td:first-child, td:nth-child(2) {
+            position: sticky;
+            left: 0;
+            background: white;
+            z-index: 10;
+            font-weight: 600;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+        }
+        td:nth-child(2) { left: 80px; font-weight: 400; color: #64748b; }
+
+        /* WARNA CELL & INTERAKSI */
+        .cell-event {
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 10px;
+            font-weight: 500;
+        }
+        
+        .cell-event:hover {
+            transform: scale(1.2);
+            z-index: 20;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .m { background: var(--g-m); }
+        .libur { background: var(--g-libur); }
+        .mpls { background: var(--g-mpls); }
+        .psg { background: var(--g-psg); }
+        .anbk { background: var(--g-anbk); }
+        .rs { background: var(--g-rs); }
+        .mid { background: var(--g-mid); }
+        .final { background: var(--g-final); }
+        .raport { background: var(--g-raport); }
+        .jeda { background: var(--g-jeda); color: #000; }
+        .ramadhan { background: var(--g-ramadhan); }
+        .empty { background: #f1f5f9; }
+
+        /* LEGEND */
+        .legend-area {
+            margin-top: 25px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+        }
+        .legend-item { display: flex; align-items: center; font-size: 11px; gap: 8px; }
+        .dot { width: 14px; height: 14px; border-radius: 4px; }
+
+        /* MODAL DIALOG */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px);
+            display: none; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-box {
+            background: white; width: 90%; max-width: 450px;
+            border-radius: 12px; overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .modal-header { padding: 15px 20px; color: white; background: var(--g-header); }
+        .modal-body { padding: 20px; line-height: 1.5; font-size: 0.95rem; color: #334155; }
+        .close-btn { float: right; cursor: pointer; background: none; border: none; color: white; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="header-logo">
+            <a href="https://freeimage.host/">
+                <img src="https://iili.io/fRH61lj.jpg" alt="Logo SMK N 1 Malteng" border="0">
+            </a>
+        </div>
+        <div class="header-text">
+            <h1>Kalender Pendidikan 2025/2026</h1>
+            <p>SMK Negeri 1 Maluku Tengah | Jl. Sultan Hasanuddin</p>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th rowspan="2" style="width: 80px; z-index: 20;">Bulan</th>
+                    <th rowspan="2" style="width: 60px; z-index: 20;">Thn</th>
+                    <th colspan="31">Tanggal</th>
+                </tr>
+                <tr>
+                    <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th>
+                    <th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th>
+                    <th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th><th>31</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Juli</td><td>2025</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td>
+                    <td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event mpls" onclick="show(this)">MPLS</td><td class="cell-event mpls" onclick="show(this)">MPLS</td><td class="cell-event mpls" onclick="show(this)">MPLS</td>
+                    <td class="cell-event mpls" onclick="show(this)">MPLS</td><td class="cell-event mpls" onclick="show(this)">MPLS</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                </tr>
+                <tr>
+                    <td>Agustus</td><td>2025</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event libur" onclick="show(this)">RI</td>
+                    <td class="cell-event anbk" onclick="show(this)">ANBK</td><td class="cell-event anbk" onclick="show(this)">ANBK</td><td class="cell-event anbk" onclick="show(this)">ANBK</td><td class="cell-event anbk" onclick="show(this)">ANBK</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                </tr>
+                <tr>
+                    <td>Sept</td><td>2025</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event mid" onclick="show(this)">STS</td><td class="cell-event mid" onclick="show(this)">STS</td><td class="cell-event mid" onclick="show(this)">STS</td><td class="cell-event mid" onclick="show(this)">STS</td><td class="cell-event mid" onclick="show(this)">STS</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="empty"></td>
+                </tr>
+                <tr>
+                    <td>Okt</td><td>2025</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td><td class="cell-event psg" onclick="show(this)">PSG</td>
+                </tr>
+                <tr>
+                    <td>Nov</td><td>2025</td>
+                    <td class="cell-event psg" onclick="show(this)">PSG</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td class="cell-event rs" onclick="show(this)">HGN</td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                </tr>
+                <tr>
+                    <td>Des</td><td>2025</td>
+                    <td class="cell-event final" onclick="show(this)">ASAS</td><td class="cell-event final" onclick="show(this)">ASAS</td><td class="cell-event final" onclick="show(this)">ASAS</td><td class="cell-event final" onclick="show(this)">ASAS</td><td class="cell-event final" onclick="show(this)">ASAS</td>
+                    <td class="cell-event final" onclick="show(this)">ASAS</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event rs" onclick="show(this)">Rem</td><td class="cell-event rs" onclick="show(this)">Rem</td><td class="cell-event rs" onclick="show(this)">Rem</td><td class="cell-event rs" onclick="show(this)">Class</td><td class="cell-event rs" onclick="show(this)">Class</td>
+                    <td class="cell-event rs" onclick="show(this)">Class</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event rs" onclick="show(this)">Olah</td><td class="cell-event rs" onclick="show(this)">Nilai</td><td class="cell-event rs" onclick="show(this)">Nilai</td><td class="cell-event rs" onclick="show(this)">Nilai</td><td class="cell-event raport" onclick="show(this)">LHB</td>
+                    <td class="cell-event jeda" onclick="show(this)">Lib</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event jeda" onclick="show(this)">Lib</td><td class="cell-event jeda" onclick="show(this)">Lib</td><td class="cell-event jeda" onclick="show(this)">Lib</td><td class="cell-event libur" onclick="show(this)">NAT</td><td class="cell-event jeda" onclick="show(this)">Lib</td>
+                    <td class="cell-event jeda" onclick="show(this)">Lib</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event jeda" onclick="show(this)">Lib</td><td class="cell-event jeda" onclick="show(this)">Lib</td><td class="cell-event jeda" onclick="show(this)">Lib</td>
+                </tr>
+                <tr>
+                    <td>Jan</td><td>2026</td>
+                    <td class="cell-event libur" onclick="show(this)">NY</td><td class="cell-event jeda" onclick="show(this)">Lib</td><td class="cell-event jeda" onclick="show(this)">Lib</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event libur" onclick="show(this)">IML</td>
+                </tr>
+                <tr>
+                    <td>Feb</td><td>2026</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event libur" onclick="show(this)">ISR</td><td></td><td></td>
+                    <td class="cell-event ramadhan" onclick="show(this)">AWL</td><td class="cell-event ramadhan" onclick="show(this)">PASA</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event ramadhan" onclick="show(this)">PASA</td><td class="cell-event ramadhan" onclick="show(this)">PASA</td><td class="cell-event ramadhan" onclick="show(this)">PASA</td><td class="cell-event ramadhan" onclick="show(this)">PASA</td><td class="cell-event ramadhan" onclick="show(this)">PASA</td><td class="cell-event ramadhan" onclick="show(this)">PASA</td>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                </tr>
+                <tr>
+                    <td>Mar</td><td>2026</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event mid" onclick="show(this)">STS</td><td class="cell-event mid" onclick="show(this)">STS</td><td class="cell-event mid" onclick="show(this)">STS</td><td class="cell-event mid" onclick="show(this)">STS</td><td class="cell-event mid" onclick="show(this)">STS</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td class="cell-event libur" onclick="show(this)">IDL</td><td class="cell-event libur" onclick="show(this)">IDL</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td>
+                </tr>
+                <tr>
+                    <td>Apr</td><td>2026</td>
+                    <td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td class="empty"></td>
+                </tr>
+                <tr>
+                    <td>Mei</td><td>2026</td>
+                    <td class="cell-event libur" onclick="show(this)">Bur</td><td class="cell-event libur" onclick="show(this)">HPN</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td class="cell-event libur" onclick="show(this)">KNA</td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td></td><td></td><td></td><td></td><td></td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                </tr>
+                <tr>
+                    <td>Juni</td><td>2026</td>
+                    <td class="cell-event libur" onclick="show(this)">LHR</td>
+                    <td class="cell-event final" onclick="show(this)">ASAT</td><td class="cell-event final" onclick="show(this)">ASAT</td><td class="cell-event final" onclick="show(this)">ASAT</td><td class="cell-event final" onclick="show(this)">ASAT</td><td class="cell-event final" onclick="show(this)">ASAT</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event rs" onclick="show(this)">Rem</td><td class="cell-event rs" onclick="show(this)">Rem</td><td class="cell-event rs" onclick="show(this)">Olah</td><td class="cell-event rs" onclick="show(this)">Olah</td><td class="cell-event rs" onclick="show(this)">Nilai</td>
+                    <td class="cell-event rs" onclick="show(this)">Nilai</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event rs" onclick="show(this)">Rapt</td><td class="cell-event rs" onclick="show(this)">Rapt</td><td class="cell-event rs" onclick="show(this)">Rapt</td><td class="cell-event rs" onclick="show(this)">Rapt</td><td class="cell-event raport" onclick="show(this)">LHB</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event jeda" onclick="show(this)">Lib</td><td class="cell-event jeda" onclick="show(this)">Lib</td><td class="cell-event jeda" onclick="show(this)">Lib</td><td class="cell-event jeda" onclick="show(this)">Lib</td><td class="cell-event jeda" onclick="show(this)">Lib</td>
+                    <td class="cell-event jeda" onclick="show(this)">Lib</td>
+                    <td class="cell-event m" onclick="show(this)">M</td>
+                    <td class="cell-event jeda" onclick="show(this)">Lib</td><td class="empty"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="legend-area">
+        <h4 style="margin: 0 0 10px 0; color: #334155;">Keterangan Kode:</h4>
+        <div class="legend-grid">
+            <div class="legend-item"><div class="dot m"></div> Minggu</div>
+            <div class="legend-item"><div class="dot libur"></div> Libur Nasional</div>
+            <div class="legend-item"><div class="dot mpls"></div> MPLS (Siswa Baru)</div>
+            <div class="legend-item"><div class="dot psg"></div> PKL/PSG</div>
+            <div class="legend-item"><div class="dot anbk"></div> ANBK</div>
+            <div class="legend-item"><div class="dot mid"></div> STS (Tengah Smt)</div>
+            <div class="legend-item"><div class="dot final"></div> ASAS (Akhir Smt)</div>
+            <div class="legend-item"><div class="dot rs"></div> Rapat/Remedial</div>
+            <div class="legend-item"><div class="dot raport"></div> Pembagian Raport</div>
+            <div class="legend-item"><div class="dot jeda"></div> Libur Semester</div>
+            <div class="legend-item"><div class="dot ramadhan"></div> Libur Awal Puasa</div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal-box">
+        <div class="modal-header" id="modalHeader">
+            <span class="close-btn" onclick="closeModalBtn()">&times;</span>
+            <h3 style="margin:0" id="modalTitle">Detail Kegiatan</h3>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    const eventData = {
+        'm': { title: "Hari Minggu", desc: "Hari libur mingguan. Tidak ada kegiatan belajar mengajar.", color: "var(--g-m)" },
+        'libur': { title: "Libur Nasional / Umum", desc: "Tanggal merah yang ditetapkan pemerintah (HUT RI, Natal, Tahun Baru, Imlek, dll).", color: "var(--g-libur)" },
+        'mpls': { title: "Masa Pengenalan Lingkungan Sekolah", desc: "Kegiatan wajib bagi siswa kelas X baru untuk beradaptasi dengan budaya sekolah.", color: "var(--g-mpls)" },
+        'psg': { title: "Pendidikan Sistem Ganda (PKL)", desc: "Kegiatan praktik kerja di dunia industri/usaha (DUDI) bagi siswa SMK.", color: "var(--g-psg)" },
+        'anbk': { title: "Asesmen Nasional (ANBK)", desc: "Program penilaian mutu sekolah berbasis komputer.", color: "var(--g-anbk)" },
+        'mid': { title: "Sumatif Tengah Semester (STS)", desc: "Evaluasi penilaian tengah semester untuk mengukur capaian pembelajaran.", color: "var(--g-mid)" },
+        'final': { title: "Sumatif Akhir Semester (ASAS)", desc: "Asesmen Sumatif Akhir Semester.", color: "var(--g-final)" },
+        'rs': { title: "Kegiatan Non-KBM / Rapat", desc: "Meliputi: Remedial, Pengolahan Nilai, Class Meeting, Hari Guru, atau Rapat Dewan Guru.", color: "var(--g-rs)" },
+        'raport': { title: "Pembagian Raport", desc: "Penyerahan Laporan Hasil Belajar (LHB) kepada orang tua wali.", color: "var(--g-raport)" },
+        'jeda': { title: "Libur Semester", desc: "Libur jeda antar semester atau libur panjang kenaikan kelas.", color: "var(--g-jeda)" },
+        'ramadhan': { title: "Libur Awal Ramadhan / Puasa", desc: "Libur khusus menyambut bulan suci Ramadhan atau kegiatan keagamaan.", color: "var(--g-ramadhan)" }
+    };
+
+    function show(element) {
+        const classes = element.classList;
+        let type = 'm'; 
+        for (const key in eventData) {
+            if (classes.contains(key)) { type = key; break; }
+        }
+        const data = eventData[type];
+        const row = element.parentElement;
+        const month = row.cells[0].innerText;
+        const year = row.cells[1].innerText;
+        const date = element.cellIndex - 1; 
+
+        document.getElementById('modalTitle').innerText = data.title;
+        document.getElementById('modalBody').innerHTML = `<strong>Waktu:</strong> ${date} ${month} ${year}<br><br><strong>Keterangan:</strong><br>${data.desc}`;
+        document.getElementById('modalHeader').style.background = data.color;
+        document.getElementById('modalOverlay').style.display = 'flex';
+    }
+
+    function closeModal(e) { if (e.target.id === 'modalOverlay') document.getElementById('modalOverlay').style.display = 'none'; }
+    function closeModalBtn() { document.getElementById('modalOverlay').style.display = 'none'; }
+</script>
+
+</body>
+</html>
